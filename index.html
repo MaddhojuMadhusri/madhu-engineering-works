@@ -1,0 +1,877 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Madhu Engineering Works â€“ Industrial Boiler Manufacturers, Hyderabad</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Roboto+Slab:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --charcoal:     #20262D;
+    --charcoal-2:   #2B333D;
+    --charcoal-3:   #37424D;
+    --charcoal-light: #5F6B76;
+    --red:          #B42318;
+    --red-dark:     #8F1D14;
+    --red-light:    #E35D4F;
+    --red-muted:    #F5B7B1;
+    --gold:         #C99322;
+    --gold-light:   #E0AE35;
+    --bg:           #F4F6F7;
+    --bg-warm:      #E8ECEF;
+    --white:        #FFFFFF;
+    --text:         #20262D;
+    --text-muted:   #64717D;
+    --border:       #D5DCE2;
+    --green-wa:     #25D366;
+    --font-serif:   'Roboto Slab', Georgia, serif;
+    --font-garamond:'Inter', 'Helvetica Neue', sans-serif;
+    --font-sans:    'Inter', 'Helvetica Neue', Arial, sans-serif;
+    --r:            6px;
+    --r-lg:         10px;
+    --shadow:       0 2px 16px rgba(0,0,0,0.08);
+    --shadow-lg:    0 8px 40px rgba(0,0,0,0.13);
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: var(--font-sans); color: var(--text); background: var(--white); overflow-x: hidden; line-height: 1.6; }
+  a { text-decoration: none; }
+
+  /* â”€â”€â”€ HEADER â”€â”€â”€ */
+  #header {
+    position: sticky; top: 0; z-index: 1000;
+    background: var(--charcoal);
+    border-bottom: 3px solid var(--red);
+    height: 80px;
+  }
+  .header-inner {
+    max-width: 1300px; margin: 0 auto; padding: 0 2.5rem;
+    height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  }
+  .logo-wrap { display: flex; align-items: center; gap: 14px; }
+  .logo-wrap img {
+    height: 54px; width: 54px; object-fit: contain; border-radius: 50%;
+    border: 2px solid rgba(255,255,255,0.15);
+  }
+  .logo-fallback {
+    display: none; width: 54px; height: 54px; border-radius: 50%;
+    background: var(--charcoal-3); border: 2px solid rgba(255,255,255,0.15);
+    align-items: center; justify-content: center;
+    font-family: var(--font-serif); font-weight: 700; font-size: 15px; color: var(--red-light);
+  }
+  .logo-text h1 { font-family: var(--font-serif); font-size: 19px; font-weight: 700; color: #fff; line-height: 1.1; }
+  .logo-text p  { display: none; }
+
+  nav { display: flex; }
+  nav a {
+    font-family: var(--font-sans); font-size: 13px; font-weight: 700;
+    letter-spacing: 1.5px; text-transform: uppercase;
+    color: rgba(255,255,255,0.65); padding: 0 16px; height: 80px;
+    display: flex; align-items: center;
+    border-bottom: 3px solid transparent; margin-bottom: -3px;
+    transition: color 0.2s, border-color 0.2s;
+  }
+  nav a:hover { color: #fff; border-bottom-color: var(--red); }
+
+  .hdr-btns { display: flex; gap: 10px; align-items: center; }
+  .btn-wa-hdr {
+    display: flex; align-items: center; gap: 7px;
+    background: var(--green-wa); color: #fff;
+    font-family: var(--font-sans); font-size: 13px; font-weight: 700; letter-spacing: 0.5px;
+    padding: 9px 18px; border-radius: var(--r); transition: opacity 0.2s;
+  }
+  .btn-wa-hdr:hover { opacity: 0.88; }
+  .btn-quote-hdr {
+    display: flex; align-items: center; gap: 7px;
+    background: var(--red); color: #fff;
+    font-family: var(--font-sans); font-size: 13px; font-weight: 700; letter-spacing: 0.5px;
+    padding: 9px 18px; border-radius: var(--r); border: none; cursor: pointer;
+    transition: background 0.2s;
+  }
+  .btn-quote-hdr:hover { background: var(--red-dark); }
+
+  /* â”€â”€â”€ FAB â”€â”€â”€ */
+  .fab-wrap {
+    position: fixed; bottom: 28px; right: 24px; z-index: 999;
+    display: flex; flex-direction: column; gap: 12px; align-items: center;
+  }
+  .fab {
+    width: 56px; height: 56px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.3); transition: transform 0.2s;
+  }
+  .fab:hover { transform: scale(1.08); }
+  .fab-wa    { background: var(--green-wa); }
+  .fab-phone { background: var(--red); }
+  .fab svg   { width: 26px; height: 26px; color: #fff; }
+
+  /* â”€â”€â”€ HERO â”€â”€â”€ */
+  #hero {
+    min-height: 92vh; display: flex; align-items: center;
+    background: var(--charcoal);
+    position: relative; overflow: hidden;
+  }
+  .hero-inner {
+    max-width: 1300px; margin: 0 auto; padding: 0 2.5rem;
+    display: grid; grid-template-columns: minmax(0, 720px); gap: 5rem; align-items: center;
+    position: relative; z-index: 1; width: 100%;
+  }
+  .hero-left { padding: 5rem 0; }
+  .hero-overline {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-family: var(--font-sans); font-size: 11px; font-weight: 700;
+    letter-spacing: 3px; text-transform: uppercase; color: var(--red-light);
+    margin-bottom: 1.5rem;
+  }
+  .hero-overline::before { content: ''; display: block; width: 32px; height: 2px; background: var(--red); }
+  .hero-left h2 {
+    font-family: var(--font-serif); font-size: 56px; font-weight: 800;
+    color: #fff; line-height: 1.08; margin-bottom: 1.5rem;
+  }
+  .hero-left h2 span { color: var(--red-light); font-style: italic; }
+  .hero-left p {
+    font-family: var(--font-garamond); font-size: 19px; color: rgba(255,255,255,0.58);
+    line-height: 1.85; margin-bottom: 2.5rem; max-width: 460px;
+  }
+  .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; }
+  .hero-btn-p {
+    background: var(--red); color: #fff;
+    font-family: var(--font-sans); font-size: 13px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase;
+    padding: 15px 32px; border-radius: var(--r);
+    display: flex; align-items: center; gap: 9px;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .hero-btn-p:hover { background: var(--red-dark); transform: translateY(-1px); }
+  .hero-btn-s {
+    background: transparent; color: rgba(255,255,255,0.75);
+    border: 1.5px solid rgba(255,255,255,0.2);
+    font-family: var(--font-sans); font-size: 13px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase;
+    padding: 15px 32px; border-radius: var(--r);
+    display: flex; align-items: center; gap: 9px;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .hero-btn-s:hover { border-color: rgba(255,255,255,0.5); color: #fff; }
+
+  /* â”€â”€â”€ SHARED SECTION STYLES â”€â”€â”€ */
+  .section { padding: 96px 0; }
+  .container { max-width: 1300px; margin: 0 auto; padding: 0 2.5rem; }
+  .sec-head { margin-bottom: 60px; }
+  .sec-head.center { text-align: center; }
+  .sec-head.center .sec-sub { margin-inline: auto; }
+  .sec-label {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-family: var(--font-sans); font-size: 11px; font-weight: 700;
+    letter-spacing: 3px; text-transform: uppercase; color: var(--red);
+    margin-bottom: 12px;
+  }
+  .sec-label::before { content: ''; display: block; width: 24px; height: 2px; background: var(--red); }
+  .sec-title { font-family: var(--font-serif); font-size: 40px; font-weight: 700; color: var(--text); line-height: 1.15; }
+  .sec-title-light { color: #fff; }
+  .sec-sub { font-family: var(--font-garamond); font-size: 18px; color: var(--text-muted); margin-top: 12px; max-width: 560px; line-height: 1.8; }
+  .rule { width: 50px; height: 3px; background: var(--red); margin-top: 18px; border-radius: 2px; }
+  .sec-head.center .rule { margin-inline: auto; }
+
+  /* â”€â”€â”€ ABOUT â”€â”€â”€ */
+  #about { background: var(--bg); }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+  .about-img {
+    border-radius: var(--r-lg); overflow: hidden;
+    background: var(--bg-warm); aspect-ratio: 5/4;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 10px; color: var(--text-muted); font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
+    border: 1px solid var(--border);
+  }
+  .about-img svg { opacity: 0.3; }
+  .about-txt p { font-family: var(--font-garamond); font-size: 18px; color: var(--text-muted); line-height: 1.9; margin-bottom: 14px; }
+  .kpi-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 14px; margin-top: 28px; }
+  .kpi {
+    background: var(--white); border: 1px solid var(--border);
+    border-left: 4px solid var(--red); border-radius: var(--r);
+    padding: 16px 20px;
+  }
+  .kpi .n { font-family: var(--font-serif); font-size: 30px; font-weight: 700; color: var(--charcoal); }
+  .kpi .l { font-family: var(--font-sans); font-size: 12px; color: var(--text-muted); margin-top: 2px; letter-spacing: 0.5px; }
+
+  /* â”€â”€â”€ STATS STRIP â”€â”€â”€ */
+  #stats { background: var(--red-dark); padding: 0; }
+  .stats-row { display: grid; grid-template-columns: repeat(4,1fr); }
+  .stat-cell {
+    padding: 48px 20px; text-align: center;
+    border-right: 1px solid rgba(255,255,255,0.12);
+  }
+  .stat-cell:last-child { border-right: none; }
+  .stat-cell .n { font-family: var(--font-serif); font-size: 54px; font-weight: 800; color: #fff; line-height: 1; }
+  .stat-cell .n em { font-style: normal; color: rgba(255,255,255,0.55); font-size: 32px; }
+  .stat-cell .l { font-family: var(--font-sans); font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,0.5); margin-top: 8px; }
+
+  /* â”€â”€â”€ PRODUCTS â”€â”€â”€ */
+  #products { background: var(--white); }
+  .prod-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; }
+  .prod-card {
+    border: 1px solid var(--border); border-radius: var(--r-lg);
+    overflow: hidden; transition: transform 0.25s, box-shadow 0.25s;
+  }
+  .prod-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-lg); }
+  .prod-img {
+    aspect-ratio: 4/3; background: var(--bg-warm);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 10px; overflow: hidden; transition: transform 0.3s;
+    color: var(--charcoal-light); font-size: 10px; letter-spacing: 2px; text-transform: uppercase;
+  }
+  .prod-img svg { opacity: 0.3; }
+  .prod-card:hover .prod-img { transform: scale(1.04); }
+  .prod-body { padding: 22px 22px 24px; border-top: 3px solid var(--red); }
+  .prod-tag {
+    display: inline-block; font-family: var(--font-sans); font-size: 10px; font-weight: 700;
+    letter-spacing: 2px; text-transform: uppercase; color: var(--red);
+    margin-bottom: 8px;
+  }
+  .prod-body h3 { font-family: var(--font-serif); font-size: 20px; font-weight: 700; color: var(--text); margin-bottom: 8px; }
+  .prod-body p  { font-family: var(--font-garamond); font-size: 16px; color: var(--text-muted); line-height: 1.75; }
+
+  /* â”€â”€â”€ WHY â”€â”€â”€ */
+  #why { background: var(--charcoal); }
+  .why-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 2px; }
+  .why-card {
+    background: var(--charcoal-2); padding: 36px 28px;
+    border-top: 3px solid transparent; transition: border-color 0.2s, background 0.2s;
+  }
+  .why-card:hover { background: var(--charcoal-3); border-top-color: var(--red); }
+  .why-icon {
+    width: 52px; height: 52px; background: rgba(192,57,43,0.15);
+    border: 1px solid rgba(192,57,43,0.3); border-radius: var(--r);
+    display: flex; align-items: center; justify-content: center; margin-bottom: 20px;
+  }
+  .why-icon svg { width: 26px; height: 26px; color: var(--red-light); stroke-width: 2; }
+  .why-card h3 { font-family: var(--font-serif); font-size: 19px; font-weight: 700; color: #fff; margin-bottom: 10px; }
+  .why-card p  { font-family: var(--font-garamond); font-size: 16px; color: rgba(255,255,255,0.45); line-height: 1.8; }
+
+  /* â”€â”€â”€ SERVICES â”€â”€â”€ */
+  #services { background: var(--bg); }
+  .svc-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; }
+  .svc-card {
+    background: var(--white); border: 1px solid var(--border); border-radius: var(--r-lg);
+    padding: 28px 24px; position: relative; overflow: hidden;
+    transition: box-shadow 0.2s;
+  }
+  .svc-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+    background: var(--charcoal-3); transition: background 0.2s;
+  }
+  .svc-card:hover { box-shadow: var(--shadow-lg); }
+  .svc-card:hover::before { background: var(--red); }
+  .svc-card h3 { font-family: var(--font-serif); font-size: 18px; font-weight: 700; color: var(--text); margin-bottom: 10px; }
+  .svc-card p  { font-family: var(--font-garamond); font-size: 16px; color: var(--text-muted); line-height: 1.8; }
+
+  /* â”€â”€â”€ INDUSTRIES â”€â”€â”€ */
+  #industries { background: var(--white); }
+  .ind-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 16px; }
+  .ind-card {
+    background: var(--white); border: 1px solid var(--border); border-radius: var(--r);
+    padding: 18px 16px; text-align: center;
+    transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+  }
+  .ind-card:hover { border-color: var(--red); transform: translateY(-3px); box-shadow: var(--shadow); }
+  .ind-card h4 { font-family: var(--font-sans); font-size: 13px; font-weight: 700; color: var(--text); letter-spacing: 0.3px; }
+
+  /* â”€â”€â”€ GALLERY â”€â”€â”€ */
+  #gallery { background: var(--white); }
+  .gtabs { display: flex; gap: 8px; justify-content: center; margin-bottom: 36px; flex-wrap: wrap; }
+  .gtab {
+    font-family: var(--font-sans); font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+    padding: 9px 24px; border-radius: 100px; border: 1.5px solid var(--border);
+    background: transparent; color: var(--text-muted); cursor: pointer; transition: all 0.2s;
+  }
+  .gtab.active, .gtab:hover { background: var(--charcoal); color: #fff; border-color: var(--charcoal); }
+  .gallery-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 14px; }
+  .g-item {
+    background: var(--bg-warm); border: 1px solid var(--border); border-radius: var(--r);
+    aspect-ratio: 4/3; overflow: hidden;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 8px; font-size: 10px; font-family: var(--font-sans);
+    color: var(--text-muted); letter-spacing: 2px; text-transform: uppercase;
+    cursor: pointer; transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  }
+  .g-item:hover { border-color: var(--red); box-shadow: var(--shadow-lg); transform: translateY(-6px); }
+  .g-item.is-hidden { display: none; }
+  .g-item img { transition: transform 0.35s ease, filter 0.35s ease; }
+  .g-item:hover img { transform: scale(1.06); filter: saturate(1.08) contrast(1.04); }
+  .g-item span { transition: transform 0.25s ease, opacity 0.25s ease; }
+  .g-item:hover span { transform: translateY(-2px); opacity: 0.94; }
+
+  /* CLIENTS */
+  #clients { background: var(--white); }
+  .clients-grid { display: grid; grid-template-columns: repeat(7,1fr); gap: 14px; }
+  .client-logo {
+    min-height: 118px; background: var(--bg); border: 1px solid var(--border); border-radius: var(--r);
+    display: flex; align-items: center; justify-content: center; padding: 18px; position: relative; overflow: hidden;
+  }
+  .client-logo img { max-width: 100%; max-height: 74px; object-fit: contain; filter: grayscale(1); opacity: 0.9; }
+  .client-logo span { position: absolute; inset: auto 10px 10px; text-align: center; font-size: 10px; color: var(--text-muted); letter-spacing: 0.6px; }
+  .image-slot img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .image-slot span {
+    background: rgba(255,255,255,0.88); border: 1px solid rgba(0,0,0,0.06); border-radius: var(--r);
+    color: var(--charcoal); padding: 6px 9px; max-width: calc(100% - 20px); overflow-wrap: anywhere;
+  }
+  .hero-img-box.image-slot, .about-img.image-slot, .prod-img.image-slot, .g-item.image-slot { position: relative; }
+  .hero-img-box.image-slot span, .about-img.image-slot span, .prod-img.image-slot span, .g-item.image-slot span {
+    position: absolute; left: 10px; bottom: 10px; font-family: var(--font-sans); font-size: 10px;
+    letter-spacing: 0.6px; text-transform: none;
+  }
+
+  /* CTA */
+  #cta { background: var(--charcoal-2); padding: 96px 0; text-align: center; position: relative; overflow: hidden; }
+  #cta::before {
+    content: ''; position: absolute; inset: 0;
+    background: repeating-linear-gradient(45deg, transparent, transparent 40px, rgba(192,57,43,0.03) 40px, rgba(192,57,43,0.03) 41px);
+  }
+  #cta .container { position: relative; z-index: 1; }
+  #cta .overline { font-family: var(--font-sans); font-size: 11px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: var(--red-light); margin-bottom: 16px; display: block; }
+  #cta h2 { font-family: var(--font-serif); font-size: 44px; font-weight: 800; color: #fff; margin-bottom: 14px; }
+  #cta p  { font-family: var(--font-garamond); font-size: 19px; color: rgba(255,255,255,0.5); margin-bottom: 36px; }
+  .cta-btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+  .cta-wa {
+    display: flex; align-items: center; gap: 10px;
+    background: var(--green-wa); color: #fff;
+    font-family: var(--font-sans); font-size: 13px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase;
+    padding: 16px 36px; border-radius: var(--r); transition: opacity 0.2s;
+  }
+  .cta-wa:hover { opacity: 0.88; }
+  .cta-call {
+    display: flex; align-items: center; gap: 10px;
+    background: var(--red); color: #fff;
+    font-family: var(--font-sans); font-size: 13px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase;
+    padding: 16px 36px; border-radius: var(--r); transition: background 0.2s;
+  }
+  .cta-call:hover { background: var(--red-dark); }
+
+  /* â”€â”€â”€ CONTACT â”€â”€â”€ */
+  #contact { background: var(--bg); }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 4rem; align-items: start; }
+  .contact-info h3 { font-family: var(--font-serif); font-size: 28px; font-weight: 700; color: var(--text); margin-bottom: 10px; }
+  .contact-info > p { font-family: var(--font-garamond); font-size: 17px; color: var(--text-muted); line-height: 1.85; margin-bottom: 28px; }
+  .c-item { display: flex; gap: 16px; align-items: flex-start; margin-bottom: 20px; }
+  .c-icon {
+    width: 44px; height: 44px; flex-shrink: 0; background: var(--white);
+    border: 1px solid var(--border); border-radius: var(--r);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .c-icon svg { width: 20px; height: 20px; color: var(--red); stroke-width: 2; }
+  .c-item h4 { font-family: var(--font-sans); font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--text); margin-bottom: 4px; }
+  .c-item p, .c-item a { font-family: var(--font-garamond); font-size: 16px; color: var(--text-muted); }
+  .c-item a:hover { color: var(--red); }
+  .map-wrap { border-radius: var(--r-lg); overflow: hidden; border: 1px solid var(--border); height: 460px; position: relative; }
+  .map-wrap iframe { width: 100%; height: 100%; border: none; display: block; }
+  .map-open-link {
+    position: absolute; left: 16px; bottom: 16px; background: var(--charcoal); color: #fff;
+    font-family: var(--font-sans); font-size: 12px; font-weight: 700; letter-spacing: 0.4px;
+    padding: 10px 14px; border-radius: var(--r); box-shadow: var(--shadow);
+  }
+  .map-open-link:hover { background: var(--red); }
+
+  /* â”€â”€â”€ FOOTER â”€â”€â”€ */
+  footer { background: var(--charcoal); padding: 64px 0 0; }
+  .foot-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3.5rem; padding-bottom: 56px; }
+  .foot-logo-wrap { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+  .foot-logo-wrap img { height: 48px; width: 48px; object-fit: contain; border-radius: 50%; border: 1px solid rgba(255,255,255,0.12); }
+  .foot-brand-title { font-family: var(--font-serif); font-size: 17px; font-weight: 700; color: rgba(255,255,255,0.8); }
+  .foot-brand-sub   { font-family: var(--font-sans); font-size: 10px; color: rgba(255,255,255,0.3); letter-spacing: 1.5px; text-transform: uppercase; margin-top: 3px; }
+  .foot-desc { font-family: var(--font-garamond); font-size: 15px; color: rgba(255,255,255,0.35); line-height: 1.85; }
+  .foot-col h4 {
+    font-family: var(--font-sans); font-size: 10px; font-weight: 700;
+    letter-spacing: 3px; text-transform: uppercase; color: rgba(255,255,255,0.55);
+    margin-bottom: 18px; padding-bottom: 10px; border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .foot-col ul { list-style: none; }
+  .foot-col ul li { margin-bottom: 10px; }
+  .foot-col ul li a { font-family: var(--font-garamond); font-size: 15px; color: rgba(255,255,255,0.38); transition: color 0.2s; }
+  .foot-col ul li a:hover { color: rgba(255,255,255,0.8); }
+  .foot-contact p { font-family: var(--font-garamond); font-size: 15px; color: rgba(255,255,255,0.38); margin-bottom: 10px; line-height: 1.7; }
+  .foot-contact a { color: rgba(255,255,255,0.38); transition: color 0.2s; }
+  .foot-contact a:hover { color: rgba(255,255,255,0.75); }
+  .foot-bottom {
+    border-top: 1px solid rgba(255,255,255,0.07);
+    padding: 20px 0; display: flex; justify-content: space-between; align-items: center;
+  }
+  .foot-bottom p { font-family: var(--font-sans); font-size: 11px; color: rgba(255,255,255,0.22); letter-spacing: 0.5px; }
+  .socials { display: flex; gap: 10px; }
+  .soc {
+    width: 34px; height: 34px; border-radius: 50%;
+    background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-sans); font-size: 12px; font-weight: 700; color: rgba(255,255,255,0.4);
+    transition: background 0.2s, color 0.2s;
+  }
+  .soc:hover { background: var(--red); color: #fff; border-color: var(--red); }
+
+  /* â”€â”€â”€ RESPONSIVE â”€â”€â”€ */
+  @media (max-width: 980px) {
+    nav { display: none; }
+    .hero-inner { grid-template-columns: 1fr; }
+    .about-grid { grid-template-columns: 1fr; }
+    .prod-grid { grid-template-columns: 1fr 1fr; }
+    .why-grid { grid-template-columns: 1fr 1fr; }
+    .svc-grid { grid-template-columns: 1fr 1fr; }
+    .stats-row { grid-template-columns: 1fr 1fr; }
+    .ind-grid { grid-template-columns: repeat(2,1fr); }
+    .contact-grid { grid-template-columns: 1fr; }
+    .foot-grid { grid-template-columns: 1fr 1fr; }
+    .gallery-grid { grid-template-columns: 1fr 1fr; }
+    .clients-grid { grid-template-columns: repeat(3,1fr); }
+  }
+  @media (max-width: 600px) {
+    .hero-left h2 { font-size: 38px; }
+    .sec-title { font-size: 30px; }
+    .prod-grid, .why-grid, .svc-grid { grid-template-columns: 1fr; }
+    .foot-grid { grid-template-columns: 1fr; }
+    .gallery-grid { grid-template-columns: 1fr; }
+    .clients-grid { grid-template-columns: repeat(2,1fr); }
+    #cta h2 { font-size: 32px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- FLOATING BUTTONS -->
+<div class="fab-wrap">
+  <a href="https://wa.me/919849281249" target="_blank" class="fab fab-wa" title="WhatsApp Us">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  </a>
+  <a href="tel:9849281249" class="fab fab-phone" title="Call Us">
+    <svg fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013 6.84a19.79 19.79 0 01-3.07-8.67A2 2 0 011.95 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+  </a>
+</div>
+
+<!-- HEADER -->
+<header id="header">
+  <div class="header-inner">
+    <div class="logo-wrap">
+      <img src="logo.png" alt="Madhu Engineering Works"
+        onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+      <div class="logo-fallback">MEW</div>
+      <div class="logo-text">
+        <h1>Madhu Engineering Works</h1>
+      </div>
+    </div>
+    <nav>
+      <a href="#about"     onclick="goTo('about',event)">About</a>
+      <a href="#products"  onclick="goTo('products',event)">Products</a>
+      <a href="#services"  onclick="goTo('services',event)">Services</a>
+      <a href="#gallery"   onclick="goTo('gallery',event)">Gallery</a>
+      <a href="#clients"   onclick="goTo('clients',event)">Clients</a>
+      <a href="#contact"   onclick="goTo('contact',event)">Contact</a>
+    </nav>
+    <div class="hdr-btns">
+      <a href="https://wa.me/919849281249" target="_blank" class="btn-wa-hdr">
+        <svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        WhatsApp Us
+      </a>
+      <a href="#contact" onclick="goTo('contact',event)" class="btn-quote-hdr">Get Quote</a>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-inner">
+    <div class="hero-left">
+      <div class="hero-overline">Est. 1991 &nbsp;Â·&nbsp; Hyderabad, Telangana</div>
+      <h2>Industrial Boiler<br><span>Manufacturing</span><br>Solutions</h2>
+      <p>Providing high-efficiency industrial heating systems since 1991 â€” with over 1,000 installations trusted across India.</p>
+      <div class="hero-btns">
+        <a href="https://wa.me/919849281249" target="_blank" class="hero-btn-p">
+          <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          WhatsApp Enquiry
+        </a>
+        <a href="#products" onclick="goTo('products',event)" class="hero-btn-s">View Products â†’</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="section">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-img image-slot">
+        <img src="about-workshop-team.jpg" alt="Madhu Engineering Works workshop and team">
+        <span>about-workshop-team.jpg</span>
+      </div>
+      <div class="about-txt">
+        <div class="sec-head">
+          <span class="sec-label">About Us</span>
+          <h2 class="sec-title">Trusted Industrial<br>Heating Specialists</h2>
+          <div class="rule"></div>
+        </div>
+        <p>Madhu Engineering Works, established in 1991, is a leading manufacturer of industrial boilers and heating systems based in Hyderabad, Telangana. With over three decades of hands-on experience, we specialise in designing, manufacturing, erecting, and repairing steam boilers, thermic fluid heaters, hot water generators, and more.</p>
+        <p>Our commitment to quality, safety, and on-time delivery has earned the trust of 500+ clients across diverse industries throughout India. Every system we build is engineered for maximum energy efficiency and long operational life.</p>
+        <div class="kpi-grid">
+          <div class="kpi"><div class="n">32+</div><div class="l">Years of Experience</div></div>
+          <div class="kpi"><div class="n">1000+</div><div class="l">Installations Done</div></div>
+          <div class="kpi"><div class="n">500+</div><div class="l">Happy Clients</div></div>
+          <div class="kpi"><div class="n">24/7</div><div class="l">Technical Support</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section id="stats">
+  <div class="container" style="padding:0 2.5rem;">
+    <div class="stats-row">
+      <div class="stat-cell"><div class="n"><span class="count-num" data-target="32">0</span><em>+</em></div><div class="l">Years of Experience</div></div>
+      <div class="stat-cell"><div class="n"><span class="count-num" data-target="1000">0</span><em>+</em></div><div class="l">Projects Delivered</div></div>
+      <div class="stat-cell"><div class="n"><span class="count-num" data-target="500">0</span><em>+</em></div><div class="l">Satisfied Clients</div></div>
+      <div class="stat-cell"><div class="n">24<em>/7</em></div><div class="l">Support Available</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section id="products" class="section">
+  <div class="container">
+    <div class="sec-head center">
+      <span class="sec-label">Our Products</span>
+      <h2 class="sec-title">What We Manufacture</h2>
+      <p class="sec-sub">Designed and built for reliability, efficiency, and long operational life across industries.</p>
+      <div class="rule"></div>
+    </div>
+    <div class="prod-grid">
+
+      <div class="prod-card">
+        <div class="prod-img image-slot"><img src="product-non-ibr-steam-boiler.jpg" alt="Non IBR Steam Boiler"><span>product-non-ibr-steam-boiler.jpg</span></div>
+        <div class="prod-body"><div class="prod-tag">Non IBR</div><h3>Non IBR Steam Boiler</h3><p>Compact and efficient steam boilers for low-pressure industrial applications. Ideal for industries requiring steam below IBR threshold.</p></div>
+      </div>
+
+      <div class="prod-card">
+        <div class="prod-img image-slot"><img src="product-ibr-steam-boiler.jpg" alt="IBR Steam Boiler"><span>product-ibr-steam-boiler.jpg</span></div>
+        <div class="prod-body"><div class="prod-tag">IBR Certified</div><h3>IBR Steam Boiler</h3><p>High-pressure steam boilers manufactured and certified as per Indian Boiler Regulations. Built for heavy-duty industrial use.</p></div>
+      </div>
+
+      <div class="prod-card">
+        <div class="prod-img image-slot"><img src="product-thermic-fluid-heater.jpg" alt="Thermic Fluid Heater"><span>product-thermic-fluid-heater.jpg</span></div>
+        <div class="prod-body"><div class="prod-tag">Thermic Fluid</div><h3>Thermic Fluid Heater</h3><p>Safe and energy-efficient heating with thermic fluid circulation. Ideal for textile, chemical, and food processing industries.</p></div>
+      </div>
+
+      <div class="prod-card">
+        <div class="prod-img image-slot"><img src="product-hot-water-generator.jpg" alt="Hot Water Generator"><span>product-hot-water-generator.jpg</span></div>
+        <div class="prod-body"><div class="prod-tag">Hot Water</div><h3>Hot Water Generator</h3><p>Reliable hot water systems for hotels, hospitals, dairies, and commercial applications with high thermal efficiency.</p></div>
+      </div>
+
+      <div class="prod-card">
+        <div class="prod-img image-slot"><img src="product-hot-air-generator.jpg" alt="Hot Air Generator"><span>product-hot-air-generator.jpg</span></div>
+        <div class="prod-body"><div class="prod-tag">Hot Air</div><h3>Hot Air Generator</h3><p>Efficient hot air generation for drying, curing, and industrial heating. Suitable for pharmaceutical and packaging industries.</p></div>
+      </div>
+
+      <div class="prod-card">
+        <div class="prod-img image-slot"><img src="product-thermic-fluid-oil.jpg" alt="Thermic Fluid Oil"><span>product-thermic-fluid-oil.jpg</span></div>
+        <div class="prod-body"><div class="prod-tag">Fluid Supply</div><h3>Thermic Fluid Oil</h3><p>High-quality thermic fluid oils for heat transfer systems. Compatible with all brands of thermic fluid heaters.</p></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- WHY CHOOSE US -->
+<section id="why" class="section">
+  <div class="container">
+    <div class="sec-head center">
+      <span class="sec-label" style="color:rgba(255,255,255,0.5);">Why Choose Us</span>
+      <h2 class="sec-title sec-title-light">Our Competitive Advantages</h2>
+      <p class="sec-sub" style="color:rgba(255,255,255,0.38);">Three decades of expertise, trust, and technical excellence in industrial heating.</p>
+      <div class="rule"></div>
+    </div>
+    <div class="why-grid">
+      <div class="why-card"><div class="why-icon"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div><h3>Energy Efficient</h3><p>Maximum thermal efficiency reducing fuel consumption and operating costs significantly for your plant.</p></div>
+      <div class="why-card"><div class="why-icon"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622C17.176 19.29 21 14.591 21 9a12.02 12.02 0 00-.382-3.016z"/></svg></div><h3>Industry Certified</h3><p>IBR boilers manufactured in full compliance with Indian Boiler Regulations, certified for safety and quality.</p></div>
+      <div class="why-card"><div class="why-icon"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></div><h3>32+ Years Experience</h3><p>Since 1991, deep expertise in industrial heating requirements across multiple sectors in India.</p></div>
+      <div class="why-card"><div class="why-icon"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></div><h3>Affordable Pricing</h3><p>Best value-to-performance ratio across all systems. Transparent, competitive pricing, no compromise on quality.</p></div>
+      <div class="why-card"><div class="why-icon"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg></div><h3>Fast Installation</h3><p>Experienced erection teams ensure minimal downtime and installations completed on schedule.</p></div>
+      <div class="why-card"><div class="why-icon"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192l-3.536 3.536M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-5 0a4 4 0 11-8 0 4 4 0 018 0z"/></svg></div><h3>24/7 Support</h3><p>Round-the-clock technical support and emergency repair services to minimise production disruptions.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services" class="section">
+  <div class="container">
+    <div class="sec-head center">
+      <span class="sec-label">Our Services</span>
+      <h2 class="sec-title">End-to-End Industrial Services</h2>
+      <p class="sec-sub">From installation to long-term maintenance â€” your complete boiler service partner.</p>
+      <div class="rule"></div>
+    </div>
+    <div class="svc-grid">
+      <div class="svc-card"><h3>Annual Maintenance Contract</h3><p>Comprehensive AMC plans with scheduled inspections and preventive maintenance ensuring peak performance year-round.</p></div>
+      <div class="svc-card"><h3>Boiler Installation &amp; Erection</h3><p>Complete erection and installation services by trained engineers handling civil, mechanical, and electrical coordination.</p></div>
+      <div class="svc-card"><h3>Steam Pipeline Fabrication</h3><p>Industrial-grade steam pipeline fabrication and erection including insulation, supports, and safety valve installations.</p></div>
+      <div class="svc-card"><h3>Boiler Repair &amp; Overhauling</h3><p>Complete repair, tube replacement, and overhauling for all makes of steam boilers, thermic fluid heaters, and generators.</p></div>
+      <div class="svc-card"><h3>Spare Parts Supply</h3><p>Supply of genuine spare parts including burners, control panels, refractory materials, safety valves, and pressure gauges.</p></div>
+      <div class="svc-card"><h3>Structural Fabrication</h3><p>Custom steel fabrication for boiler rooms, platforms, support structures, and industrial infrastructure work.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- INDUSTRIES -->
+<section id="industries" class="section" style="background:var(--bg);">
+  <div class="container">
+    <div class="sec-head center">
+      <span class="sec-label">Industries We Serve</span>
+      <h2 class="sec-title">Trusted Across Sectors</h2>
+      <p class="sec-sub">Our heating solutions power diverse industries across India.</p>
+      <div class="rule"></div>
+    </div>
+    <div class="ind-grid">
+      <div class="ind-card"><h4>Food Processing</h4></div>
+      <div class="ind-card"><h4>Pharmaceuticals</h4></div>
+      <div class="ind-card"><h4>Textile</h4></div>
+      <div class="ind-card"><h4>Chemicals</h4></div>
+      <div class="ind-card"><h4>Dairy</h4></div>
+      <div class="ind-card"><h4>Packaging</h4></div>
+      <div class="ind-card"><h4>Paper Mills</h4></div>
+      <div class="ind-card"><h4>Hotels &amp; Hospitality</h4></div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery" class="section" style="background:var(--bg);">
+  <div class="container">
+    <div class="sec-head center">
+      <span class="sec-label">Gallery</span>
+      <h2 class="sec-title">Work &amp; Installations</h2>
+      <p class="sec-sub">A glimpse of our factory, products, and completed projects.</p>
+      <div class="rule"></div>
+    </div>
+    <div class="gtabs">
+      <button class="gtab active" data-filter="all">All</button>
+      <button class="gtab" data-filter="boilers">Boilers</button>
+      <button class="gtab" data-filter="factory">Factory</button>
+      <button class="gtab" data-filter="installations">Installations</button>
+      <button class="gtab" data-filter="team">Team</button>
+    </div>
+    <div class="gallery-grid">
+      <div class="g-item image-slot" data-category="boilers"><img src="gallery-boiler-01.jpg" alt="Boiler photo 1"><span>gallery-boiler-01.jpg</span></div>
+      <div class="g-item image-slot" data-category="boilers"><img src="gallery-boiler-02.jpg" alt="Boiler photo 2"><span>gallery-boiler-02.jpg</span></div>
+      <div class="g-item image-slot" data-category="boilers"><img src="gallery-boiler-03.jpg" alt="Boiler photo 3"><span>gallery-boiler-03.jpg</span></div>
+      <div class="g-item image-slot" data-category="boilers"><img src="gallery-boiler-04.jpg" alt="Boiler photo 4"><span>gallery-boiler-04.jpg</span></div>
+
+      <div class="g-item image-slot" data-category="factory"><img src="gallery-factory-01.jpg" alt="Factory photo 1"><span>gallery-factory-01.jpg</span></div>
+      <div class="g-item image-slot" data-category="factory"><img src="gallery-factory-02.jpg" alt="Factory photo 2"><span>gallery-factory-02.jpg</span></div>
+      <div class="g-item image-slot" data-category="factory"><img src="gallery-factory-03.jpg" alt="Factory photo 3"><span>gallery-factory-03.jpg</span></div>
+      <div class="g-item image-slot" data-category="factory"><img src="gallery-factory-04.jpg" alt="Factory photo 4"><span>gallery-factory-04.jpg</span></div>
+
+      <div class="g-item image-slot" data-category="installations"><img src="gallery-installation-01.jpg" alt="Installation photo 1"><span>gallery-installation-01.jpg</span></div>
+      <div class="g-item image-slot" data-category="installations"><img src="gallery-installation-02.jpg" alt="Installation photo 2"><span>gallery-installation-02.jpg</span></div>
+      <div class="g-item image-slot" data-category="installations"><img src="gallery-installation-03.jpg" alt="Installation photo 3"><span>gallery-installation-03.jpg</span></div>
+      <div class="g-item image-slot" data-category="installations"><img src="gallery-installation-04.jpg" alt="Installation photo 4"><span>gallery-installation-04.jpg</span></div>
+
+      <div class="g-item image-slot" data-category="team"><img src="gallery-team-01.jpg" alt="Team photo 1"><span>gallery-team-01.jpg</span></div>
+      <div class="g-item image-slot" data-category="team"><img src="gallery-team-02.jpg" alt="Team photo 2"><span>gallery-team-02.jpg</span></div>
+      <div class="g-item image-slot" data-category="team"><img src="gallery-team-03.jpg" alt="Team photo 3"><span>gallery-team-03.jpg</span></div>
+      <div class="g-item image-slot" data-category="team"><img src="gallery-team-04.jpg" alt="Team photo 4"><span>gallery-team-04.jpg</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- CLIENTS -->
+<section id="clients" class="section">
+  <div class="container">
+    <div class="sec-head center">
+      <span class="sec-label">Our Clients</span>
+      <h2 class="sec-title">Companies We Work With</h2>
+      <p class="sec-sub">Add your client logo files with the names shown below and they will appear here.</p>
+      <div class="rule"></div>
+    </div>
+    <div class="clients-grid">
+      <div class="client-logo"><img src="client-logo-01.png" alt="Client 1 logo"><span>client-logo-01.png</span></div>
+      <div class="client-logo"><img src="client-logo-02.png" alt="Client 2 logo"><span>client-logo-02.png</span></div>
+      <div class="client-logo"><img src="client-logo-03.png" alt="Client 3 logo"><span>client-logo-03.png</span></div>
+      <div class="client-logo"><img src="client-logo-04.png" alt="Client 4 logo"><span>client-logo-04.png</span></div>
+      <div class="client-logo"><img src="client-logo-05.png" alt="Client 5 logo"><span>client-logo-05.png</span></div>
+      <div class="client-logo"><img src="client-logo-06.png" alt="Client 6 logo"><span>client-logo-06.png</span></div>
+      <div class="client-logo"><img src="client-logo-07.png" alt="Client 7 logo"><span>client-logo-07.png</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta">
+  <div class="container">
+    <span class="overline">Get In Touch Today</span>
+    <h2>Need Industrial Heating Solutions?</h2>
+    <p>Get a free consultation from our engineering team â€” we respond promptly.</p>
+    <div class="cta-btns">
+      <a href="https://wa.me/919849281249" target="_blank" class="cta-wa">
+        <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Chat on WhatsApp
+      </a>
+      <a href="tel:9849281249" class="cta-call">
+        <svg fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" width="20" height="20"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013 6.84a19.79 19.79 0 01-3.07-8.67A2 2 0 011.95 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+        Call Now
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="section">
+  <div class="container">
+    <div class="sec-head center">
+      <span class="sec-label">Contact Us</span>
+      <h2 class="sec-title">Get In Touch</h2>
+      <p class="sec-sub">Reach out to us for product enquiries, AMC, repairs, or any industrial heating requirement.</p>
+      <div class="rule"></div>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <h3>Madhu Engineering Works</h3>
+        <p>We are available on WhatsApp and phone for quick responses. Visit us at our works in Chakripuram, Hyderabad.</p>
+        <div class="c-item">
+          <div class="c-icon"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013 6.84a19.79 19.79 0 01-3.07-8.67A2 2 0 011.95 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg></div>
+          <div><h4>Phone</h4><p><a href="tel:9849281249">+91 98492 81249</a></p></div>
+        </div>
+        <div class="c-item">
+          <div class="c-icon"><svg viewBox="0 0 24 24" fill="currentColor" style="color:var(--green-wa)" width="20" height="20"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></div>
+          <div><h4>WhatsApp</h4><p><a href="https://wa.me/919849281249" target="_blank">+91 98492 81249</a></p></div>
+        </div>
+        <div class="c-item">
+          <div class="c-icon"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+          <div><h4>Email</h4><p><a href="mailto:madhuengineering999@gmail.com">madhuengineering999@gmail.com</a></p></div>
+        </div>
+        <div class="c-item">
+          <div class="c-icon"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+          <div><h4>Address</h4><p>Plot No. 36, Gandhi Nagar, Chakripuram,<br>Hyderabad â€“ 500062, Telangana, India</p></div>
+        </div>
+      </div>
+      <div class="map-wrap">
+        <iframe
+          src="https://www.google.com/maps?q=Madhu%20Engineering%20Works%2C%20Plot%20No.%2036%2C%20Gandhi%20Nagar%2C%20Chakripuram%2C%20Hyderabad%20500062&output=embed"
+          allowfullscreen="" loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          title="Madhu Engineering Works, Chakripuram, Hyderabad">
+        </iframe>
+        <a href="https://maps.app.goo.gl/bpwynaR2kiCNzywm7" target="_blank" rel="noopener" class="map-open-link">Open in Google Maps</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-logo-wrap">
+          <img src="logo.png" alt="Madhu Engineering Works" onerror="this.style.display='none';">
+          <div>
+            <div class="foot-brand-title">Madhu Engineering Works</div>
+            <div class="foot-brand-sub">Industrial Heating Specialists</div>
+          </div>
+        </div>
+        <p class="foot-desc">Est. 1991 Â· Manufacturers of Steam Boilers, Thermic Fluid Heaters, Hot Water &amp; Hot Air Generators. Serving industries across India from Hyderabad, Telangana.</p>
+      </div>
+      <div class="foot-col">
+        <h4>Products</h4>
+        <ul>
+          <li><a href="#products" onclick="goTo('products',event)">Non IBR Steam Boiler</a></li>
+          <li><a href="#products" onclick="goTo('products',event)">IBR Steam Boiler</a></li>
+          <li><a href="#products" onclick="goTo('products',event)">Thermic Fluid Heater</a></li>
+          <li><a href="#products" onclick="goTo('products',event)">Hot Water Generator</a></li>
+          <li><a href="#products" onclick="goTo('products',event)">Hot Air Generator</a></li>
+          <li><a href="#products" onclick="goTo('products',event)">Thermic Fluid Oil</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#services" onclick="goTo('services',event)">AMC</a></li>
+          <li><a href="#services" onclick="goTo('services',event)">Boiler Installation</a></li>
+          <li><a href="#services" onclick="goTo('services',event)">Boiler Repair</a></li>
+          <li><a href="#services" onclick="goTo('services',event)">Pipeline Erection</a></li>
+          <li><a href="#services" onclick="goTo('services',event)">Spare Parts</a></li>
+          <li><a href="#services" onclick="goTo('services',event)">Structural Fabrication</a></li>
+        </ul>
+      </div>
+      <div class="foot-col foot-contact">
+        <h4>Contact</h4>
+        <p><a href="tel:9849281249">+91 98492 81249</a></p>
+        <p><a href="https://wa.me/919849281249" target="_blank">WhatsApp: +91 98492 81249</a></p>
+        <p><a href="mailto:madhuengineering999@gmail.com" style="word-break:break-all;">madhuengineering999@gmail.com</a></p>
+        <p>Plot No. 36, Gandhi Nagar, Chakripuram,<br>Hyderabad â€“ 500062, T.S.</p>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <p>Â© 2026 Madhu Engineering Works. All Rights Reserved. Â· Hyderabad, Telangana</p>
+      <div class="socials">
+        <a href="https://wa.me/919849281249" target="_blank" class="soc">W</a>
+        <a href="#" class="soc">f</a>
+        <a href="#" class="soc">in</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.querySelectorAll('.image-slot img, .client-logo img').forEach(img => {
+    img.addEventListener('error', () => { img.style.display = 'none'; });
+  });
+
+  function goTo(id, e) {
+    if (e) e.preventDefault();
+    const el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: 'smooth' });
+  }
+
+  // Counter animation
+  function animateCount(el) {
+    const target = parseInt(el.getAttribute('data-target'));
+    const duration = 1800, step = target / (duration / 16);
+    let cur = 0;
+    const t = setInterval(() => {
+      cur += step;
+      if (cur >= target) { cur = target; clearInterval(t); }
+      el.textContent = Math.floor(cur);
+    }, 16);
+  }
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.querySelectorAll('.count-num').forEach(animateCount);
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.3 });
+  const statsEl = document.getElementById('stats');
+  if (statsEl) obs.observe(statsEl);
+
+  // Gallery tabs
+  document.querySelectorAll('.gtab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.gtab').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      const filter = tab.dataset.filter || 'all';
+      document.querySelectorAll('.g-item').forEach(item => {
+        item.classList.toggle('is-hidden', filter !== 'all' && item.dataset.category !== filter);
+      });
+    });
+  });
+
+  // Active nav highlight
+  const secs = ['about','products','services','gallery','clients','contact'];
+  window.addEventListener('scroll', () => {
+    let cur = '';
+    secs.forEach(id => {
+      const s = document.getElementById(id);
+      if (s && window.scrollY >= s.offsetTop - 120) cur = id;
+    });
+    document.querySelectorAll('nav a').forEach(a => {
+      const active = a.getAttribute('href') === '#' + cur;
+      a.style.color = active ? '#fff' : '';
+      a.style.borderBottomColor = active ? 'var(--red)' : 'transparent';
+    });
+  });
+</script>
+</body>
+</html>
